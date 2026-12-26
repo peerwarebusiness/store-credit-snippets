@@ -90,7 +90,7 @@ export async function giveCreditOnce(admin, store, { customerId, amount, currenc
 
 | Task | What to know |
 |---|---|
-| Access | `write_store_credit_account_transactions` to credit and debit, `read_store_credit_accounts` to read balances, and `read_customers` or `read_companies` for the owner. |
+| Access scopes | `write_store_credit_account_transactions` to credit and debit, `read_store_credit_accounts` for balances, `read_store_credit_account_transactions` for the lookup above, and `read_customers` or `read_companies` for the owner. |
 | Who gets it | `id` takes a `Customer`, `CompanyLocation` or `StoreCreditAccount` ID. B2B credit belongs to the location, not the person. The account is created on the first credit. |
 | Expiry | `expiresAt` is a moment. `2027-06-30` means 00:00 UTC, which is 8 pm on the 29th in New York. For "until the end of 30 June", send 23:59:59 of that day in `shop { ianaTimezone }`. |
 | Email | `notify: true` sends Shopify's own email. |
