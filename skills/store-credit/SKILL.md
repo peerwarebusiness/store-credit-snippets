@@ -1,9 +1,9 @@
 ---
-name: shopify-store-credit
+name: store-credit
 description: Use when writing or reviewing code that gives, takes back, refunds to, shows or adds up Shopify store credit (storeCreditAccountCredit, storeCreditAccountDebit, storeCreditAccounts, storeCreditRefund, customer.store_credit_account in Liquid), or when store credit was issued twice, ended a day early, or doesn't show at checkout.
 ---
 
-# Shopify store credit
+# Store credit on Shopify
 
 Every call to `storeCreditAccountCredit` adds new money to an account. Shopify removes no duplicates, so the caller has to know whether an earlier attempt worked.
 

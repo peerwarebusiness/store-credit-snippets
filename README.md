@@ -1,4 +1,4 @@
-# Shopify store credit snippets
+# Store credit snippets
 
 Theme code and Admin API examples for Shopify's own store credit. Copy what you need: no app, no scripts, MIT licence.
 
@@ -10,7 +10,7 @@ Theme code and Admin API examples for Shopify's own store credit. Copy what you 
 | [`graphql/debit.graphql`](graphql/debit.graphql) | Take credit back. |
 | [`graphql/customer-balance.graphql`](graphql/customer-balance.graphql) | One customer's balances and latest transactions. |
 | [`graphql/outstanding.graphql`](graphql/outstanding.graphql) | Page through every customer to add up what the store owes. |
-| [`skills/shopify-store-credit`](skills/shopify-store-credit/SKILL.md) | A skill for AI coding agents such as Claude Code, Cursor and Codex, with a tested way to retry without paying twice. |
+| [`skills/store-credit`](skills/store-credit/SKILL.md) | A skill for AI coding agents such as Claude Code, Cursor and Codex, with a tested way to retry without paying twice. |
 
 ## Show the balance in a theme
 
@@ -27,16 +27,16 @@ In your own templates, add [the snippet](snippets/store-credit-balance.liquid) a
 ## Use it with an AI coding agent
 
 ```
-npx skills add peerwarebusiness/shopify-store-credit-snippets
+npx skills add peerwarebusiness/store-credit-snippets
 ```
 
-It adds the `shopify-store-credit` skill to your project. Agents often reach for `@idempotent` to make store credit safe to retry, and Shopify doesn't support it there. The skill gives them a way that works.
+It adds the `store-credit` skill to your project. Agents often reach for `@idempotent` to make store credit safe to retry, and Shopify doesn't support it there. The skill gives them a way that works.
 
 ## Things that catch people out
 
 **An expiry date is a moment, not a day.** `expiresAt: "2027-06-30"` ends the credit at 00:00 UTC on 30 June, which is 8 pm on the 29th in New York. If the customer should have all of 30 June, send the end of that day in the store's time zone: `2027-07-01T03:59:59Z`. The time zone is `shop { ianaTimezone }`.
 
-**A retry can pay twice.** `@idempotent` passes validation on the credit and debit mutations, but Shopify doesn't list them as supporting it (checked up to API version 2027-01). If a request times out, look for the credit in the account's latest transactions before you send it again. [Tested example](skills/shopify-store-credit/SKILL.md#never-send-the-same-credit-twice).
+**A retry can pay twice.** `@idempotent` passes validation on the credit and debit mutations, but Shopify doesn't list them as supporting it (checked up to API version 2027-01). If a request times out, look for the credit in the account's latest transactions before you send it again. [Tested example](skills/store-credit/SKILL.md#never-send-the-same-credit-twice).
 
 **One account per currency.** At checkout a customer can only use credit in the currency they are paying in, and the theme shows only that balance.
 
