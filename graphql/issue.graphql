@@ -1,0 +1,30 @@
+# Give store credit. Scope: write_store_credit_account_transactions
+#
+# $id is a customer, a company location (B2B) or a store credit account.
+# Shopify opens the account for that currency if there isn't one yet.
+#
+# {
+#   "id": "gid://shopify/Customer/1",
+#   "input": {
+#     "creditAmount": { "amount": "25.00", "currencyCode": "USD" },
+#     "expiresAt": "2027-07-01T03:59:59Z",
+#     "notify": true
+#   }
+# }
+#
+# expiresAt is a moment, not a day. A bare "2027-06-30" ends at 00:00 UTC on
+# 30 June, which is the evening of the 29th in New York. The value above is the
+# end of 30 June there. Read the store's time zone with shop { ianaTimezone }.
+# Leave expiresAt out for credit that never expires.
+#
+# notify: true makes Shopify email the customer. It is off by default.
+mutation IssueStoreCredit($id: ID!, $input: StoreCreditAccountCreditInput!) {
+  storeCreditAccountCredit(id: $id, creditInput: $input) {
+    storeCreditAccountTransaction {
+      id
+      amount { amount currencyCode }
+      account { id balance { amount currencyCode } }
+    }
+    userErrors { field message code }
+  }
+}

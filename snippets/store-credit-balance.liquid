@@ -1,0 +1,15 @@
+{% doc %}
+  A signed-in customer's store credit in one line. Shows nothing to visitors
+  who aren't signed in and to customers without credit.
+
+  https://github.com/peerwarebusiness/shopify-store-credit-snippets (MIT)
+
+  @example
+  {% render 'store-credit-balance' %}
+{% enddoc %}
+
+{%- if customer.store_credit_account.balance > 0 -%}
+  <p class="store-credit-balance">
+    You have <strong>{{ customer.store_credit_account.balance | money }}</strong> in store credit. Use it at checkout.
+  </p>
+{%- endif -%}

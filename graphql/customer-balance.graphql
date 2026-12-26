@@ -1,0 +1,20 @@
+# One customer's balances (one account per currency) and latest transactions.
+# Scopes: read_customers, read_store_credit_accounts, read_store_credit_account_transactions
+query CustomerStoreCredit($id: ID!) {
+  customer(id: $id) {
+    id
+    storeCreditAccounts(first: 10) {
+      nodes {
+        id
+        balance { amount currencyCode }
+        transactions(first: 20, reverse: true) {
+          nodes {
+            createdAt
+            amount { amount currencyCode }
+            balanceAfterTransaction { amount currencyCode }
+          }
+        }
+      }
+    }
+  }
+}

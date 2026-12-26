@@ -1,0 +1,205 @@
+{%- comment -%}
+  Store credit balance: a section for any Online Store 2.0 theme.
+  https://github.com/peerwarebusiness/shopify-store-credit-snippets (MIT)
+
+  A signed-in customer with store credit sees their balance. A visitor who
+  isn't signed in can get a log-in prompt. Everyone else sees nothing.
+  No scripts and no app. In the theme editor you see a sample balance.
+{%- endcomment -%}
+{%- liquid
+  assign balance = 0
+  assign sample = false
+  if customer and customer.store_credit_account
+    assign balance = customer.store_credit_account.balance
+  endif
+  if request.design_mode and balance <= 0
+    assign balance = 2500
+    assign sample = true
+  endif
+
+  if section.settings.message != blank
+    assign message = section.settings.message | escape
+  else
+    assign message = 'sections.store-credit-balance.message' | t
+  endif
+  if section.settings.prompt != blank
+    assign prompt = section.settings.prompt | escape
+  else
+    assign prompt = 'sections.store-credit-balance.prompt' | t
+  endif
+-%}
+{%- capture style -%}
+  text-align: {{ section.settings.alignment }}; padding: {{ section.settings.padding }}px 16px;
+{%- endcapture -%}
+{%- if balance > 0 -%}
+  {%- capture amount -%}<strong>{{ balance | money }}</strong>{%- endcapture -%}
+  <div class="store-credit-balance" style="{{ style | strip }}">
+    <p style="margin: 0;">{{ message | replace: '[balance]', amount }}</p>
+    {%- if sample -%}
+      <p style="margin: 4px 0 0; font-size: 0.8em; opacity: 0.7;">{{ 'sections.store-credit-balance.sample' | t }}</p>
+    {%- endif -%}
+  </div>
+{%- elsif customer == nil and section.settings.show_prompt -%}
+  <div class="store-credit-balance" style="{{ style | strip }}">
+    <p style="margin: 0;"><a href="{{ routes.account_login_url }}" style="color: inherit;">{{ prompt }}</a></p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Store credit balance",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "info": "[balance] becomes the customer's balance. Leave empty for the standard text in the shopper's language."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prompt",
+      "label": "Ask visitors to log in",
+      "default": true,
+      "info": "Only a signed-in customer can spend store credit."
+    },
+    {
+      "type": "text",
+      "id": "prompt",
+      "label": "Log-in text",
+      "info": "Leave empty for the standard text in the shopper's language."
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Space above and below",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store credit balance"
+    }
+  ],
+  "locales": {
+    "en": {
+      "message": "You have [balance] in store credit. Use it at checkout.",
+      "prompt": "Have store credit? Log in to use it.",
+      "sample": "Sample balance: customers see their own."
+    },
+    "cs": {
+      "message": "Máte [balance] kreditu pro obchod. Použijte ho v pokladně.",
+      "prompt": "Máte kredit pro obchod? Přihlaste se a použijte ho.",
+      "sample": "Ukázkový zůstatek: zákazníci vidí svůj vlastní."
+    },
+    "da": {
+      "message": "Du har et tilgodebevis på [balance]. Brug det ved betaling.",
+      "prompt": "Har du et tilgodebevis? Log ind for at bruge det.",
+      "sample": "Eksempelsaldo: kunderne ser deres egen."
+    },
+    "de": {
+      "message": "[balance] Shop-Guthaben verfügbar. An der Kasse einlösbar.",
+      "prompt": "Shop-Guthaben vorhanden? Einloggen und einlösen.",
+      "sample": "Beispielguthaben: Kunden sehen ihr eigenes."
+    },
+    "es": {
+      "message": "Tienes [balance] de crédito en tienda. Úsalo al pagar.",
+      "prompt": "¿Tienes crédito en tienda? Inicia sesión para usarlo.",
+      "sample": "Saldo de ejemplo: cada cliente ve el suyo."
+    },
+    "fi": {
+      "message": "Sinulla on [balance] kauppakrediittiä. Käytä se kassalla.",
+      "prompt": "Onko sinulla kauppakrediittiä? Kirjaudu sisään ja käytä se.",
+      "sample": "Esimerkkisaldo: asiakkaat näkevät omansa."
+    },
+    "fr": {
+      "message": "Vous avez [balance] de crédit en magasin. Utilisez-le au moment du paiement.",
+      "prompt": "Vous avez un crédit en magasin ? Connectez-vous pour l’utiliser.",
+      "sample": "Solde d’exemple : chaque client voit le sien."
+    },
+    "it": {
+      "message": "Hai [balance] di credito in negozio. Usalo al check-out.",
+      "prompt": "Hai credito in negozio? Accedi per usarlo.",
+      "sample": "Saldo di esempio: ogni cliente vede il proprio."
+    },
+    "ja": {
+      "message": "ストアクレジットが[balance]あります。チェックアウトでご利用いただけます。",
+      "prompt": "ストアクレジットをお持ちですか？ログインしてご利用ください。",
+      "sample": "サンプルの残高です。お客様にはご自身の残高が表示されます。"
+    },
+    "ko": {
+      "message": "[balance]의 스토어 크레딧이 있습니다. 결제할 때 사용하세요.",
+      "prompt": "스토어 크레딧이 있으신가요? 로그인하고 사용하세요.",
+      "sample": "예시 잔액입니다. 고객에게는 본인의 잔액이 표시됩니다."
+    },
+    "nb": {
+      "message": "Du har [balance] i butikkreditt. Bruk den i kassen.",
+      "prompt": "Har du butikkreditt? Logg inn for å bruke den.",
+      "sample": "Eksempelsaldo: kundene ser sin egen."
+    },
+    "nl": {
+      "message": "Je hebt [balance] winkeltegoed. Gebruik het bij het afrekenen.",
+      "prompt": "Heb je winkeltegoed? Log in om het te gebruiken.",
+      "sample": "Voorbeeldsaldo: klanten zien hun eigen saldo."
+    },
+    "pl": {
+      "message": "Masz [balance] kredytu sklepowego. Wykorzystaj go przy realizacji zakupu.",
+      "prompt": "Masz kredyt sklepowy? Zaloguj się, aby go wykorzystać.",
+      "sample": "Przykładowe saldo: klienci widzą własne."
+    },
+    "pt-BR": {
+      "message": "Você tem [balance] de crédito na loja. Use ao finalizar a compra.",
+      "prompt": "Tem crédito na loja? Faça login para usar.",
+      "sample": "Saldo de exemplo: cada cliente vê o seu."
+    },
+    "pt-PT": {
+      "message": "Tem [balance] de crédito de loja. Use-o ao finalizar a compra.",
+      "prompt": "Tem crédito de loja? Inicie sessão para o usar.",
+      "sample": "Saldo de exemplo: cada cliente vê o seu."
+    },
+    "sv": {
+      "message": "Du har en värdecheck på [balance]. Använd den i kassan.",
+      "prompt": "Har du en värdecheck? Logga in för att använda den.",
+      "sample": "Exempelsaldo: kunderna ser sitt eget."
+    },
+    "tr": {
+      "message": "[balance] mağaza krediniz var. Ödeme sırasında kullanın.",
+      "prompt": "Mağaza krediniz var mı? Kullanmak için giriş yapın.",
+      "sample": "Örnek bakiye: müşteriler kendi bakiyelerini görür."
+    },
+    "zh-CN": {
+      "message": "您有 [balance] 的商店抵扣额，可在结账时使用。",
+      "prompt": "有商店抵扣额？登录即可使用。",
+      "sample": "示例余额：顾客看到的是自己的余额。"
+    },
+    "zh-TW": {
+      "message": "您有 [balance] 的商店抵用金，可在結帳時使用。",
+      "prompt": "有商店抵用金嗎？登入即可使用。",
+      "sample": "範例餘額：顧客看到的是自己的餘額。"
+    }
+  }
+}
+{% endschema %}

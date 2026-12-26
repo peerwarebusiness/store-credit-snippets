@@ -1,0 +1,13 @@
+# Take store credit back. Scope: write_store_credit_account_transactions
+# Variables: { "id": "gid://shopify/Customer/1",
+#              "input": { "debitAmount": { "amount": "25.00", "currencyCode": "USD" } } }
+mutation TakeBackStoreCredit($id: ID!, $input: StoreCreditAccountDebitInput!) {
+  storeCreditAccountDebit(id: $id, debitInput: $input) {
+    storeCreditAccountTransaction {
+      id
+      amount { amount currencyCode }
+      account { id balance { amount currencyCode } }
+    }
+    userErrors { field message code }
+  }
+}
